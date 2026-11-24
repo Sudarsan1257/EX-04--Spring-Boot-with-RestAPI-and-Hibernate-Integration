@@ -33,69 +33,195 @@ DELETE /movies/{id}
 
 ## PROGRAM CODE (Main Files):
 ### application.properties
-spring.datasource.url=jdbc:h2:mem:testdb
+```
+spring.application.name=Movie
+
+spring.datasource.url=jdbc:h2:mem:moviedb
 spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=user
+spring.datasource.password=1234
+
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+
+spring.h2.console.enabled=true
+
+```
 ### Movie.java
+```java
+package com.example.Movie.Entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Entity
 public class Movie {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String title;
+    private int id;
+    private String movieName;
+    private String director;
     private String genre;
-    private int year;
-    private double rating;
 
-    // Getters and Setters
+    public int getId() {
+        return id;
+    }   
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getMovieName() {
+        return movieName;
+    }
+
+    public void setMovieName(String movieName) {
+        this.movieName = movieName;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public void setDirector(String director) {
+        this.director = director;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
 }
+
+```
 ### MovieRepository.java
-java
-Copy
-Edit
-public interface MovieRepository extends JpaRepository<Movie, Long> {}
+```java
+package com.example.Movie.Repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.Movie.Entity.Movie;
+
+public interface MovieRepository extends JpaRepository<Movie, Integer> { 
+
+}
+
+```
 ### MovieController.java
+```java
+package com.example.Movie.Controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.Movie.Entity.Movie;
+import com.example.Movie.Service.MovieService;
+
 @RestController
-@RequestMapping("/movies")
+@RequestMapping("/movie")
 public class MovieController {
-    @Autowired
-    private MovieRepository repo;
+    MovieService movieService;
 
-    @GetMapping
-    public List<Movie> getAllMovies() {
-        return repo.findAll();
+    MovieController(MovieService movieService) {
+        this.movieService = movieService;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Movie> getMovieById(@PathVariable Long id) {
-        return repo.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-    @PostMapping
+    @PostMapping("/add")
     public Movie addMovie(@RequestBody Movie movie) {
-        return repo.save(movie);
+        return movieService.addMovie(movie);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Movie> updateMovie(@PathVariable Long id, @RequestBody Movie movieDetails) {
-        return repo.findById(id).map(movie -> {
-            movie.setTitle(movieDetails.getTitle());
-            movie.setGenre(movieDetails.getGenre());
-            movie.setYear(movieDetails.getYear());
-            movie.setRating(movieDetails.getRating());
-            return ResponseEntity.ok(repo.save(movie));
-        }).orElse(ResponseEntity.notFound().build());
+    @GetMapping("/get")
+    public List<Movie> getMovies() {
+        return movieService.getMovies();
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteMovie(@PathVariable Long id) {
-        return repo.findById(id).map(movie -> {
-            repo.delete(movie);
-            return ResponseEntity.ok().build();
-        }).orElse(ResponseEntity.notFound().build());
+    @PutMapping("/update")
+    public Movie updateMovie(@RequestBody Movie movie) {
+        return movieService.updateMovie(movie);
+    }
+
+    @DeleteMapping("/delete")
+    public String deleteMovie(@RequestBody Movie movie) {
+        return movieService.deleteMovie(movie);
     }
 }
+
+```
+
+### MovieService.java
+```java
+package com.example.Movie.Service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.example.Movie.Entity.Movie;
+import com.example.Movie.Repository.MovieRepository;
+
+@Service
+public class MovieService {
+    MovieRepository movieRepository;
+
+    MovieService(MovieRepository movieRepository) {
+        this.movieRepository = movieRepository;
+    }
+
+    public Movie addMovie(Movie movie) {
+        return movieRepository.save(movie);
+    }
+
+    public List<Movie> getMovies(){ 
+        return movieRepository.findAll(); }
+
+    public Movie updateMovie(Movie movie) {
+        return movieRepository.save(movie);
+    }
+
+    public String deleteMovie(Movie movie) {
+        movieRepository.delete(movie);
+        return "Movie Deleted Successfully";
+    }
+}
+
+```
+### MovieApplication.java
+```java
+package com.example.Movie;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class MovieApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(MovieApplication.class, args);
+	}
+
+}
+
+```
+## OUTPUT :
+
+#### POST 
+
+#### GET 
+
+#### PUT 
+
+#### DELETE 
+
+#### H2 DataBase
+
+## Result
+Thus the development of a Spring Boot application to store and retrieve data from a Movies database is completed successfully.
