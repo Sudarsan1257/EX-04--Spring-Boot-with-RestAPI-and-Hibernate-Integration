@@ -214,14 +214,19 @@ public class MovieApplication {
 ## OUTPUT :
 
 #### POST 
+<img width="959" height="466" alt="image" src="https://github.com/user-attachments/assets/e0eb0bcf-c59e-451c-b8ab-c66bb71cdc5f" />
 
 #### GET 
+<img width="959" height="497" alt="image" src="https://github.com/user-attachments/assets/f0b62bdf-a4af-489e-9854-dce2fbfe62e3" />
 
 #### PUT 
+<img width="959" height="508" alt="image" src="https://github.com/user-attachments/assets/0fb3e3b3-a931-497a-a88e-3ac1e50c9217" />
 
 #### DELETE 
+<img width="959" height="499" alt="image" src="https://github.com/user-attachments/assets/49e03b65-f677-41ba-8bd7-4172b3e96ff4" />
 
 #### H2 DataBase
+<img width="959" height="479" alt="image" src="https://github.com/user-attachments/assets/b8e6ec8d-2490-441d-80e3-c858dd084512" />
 
 ## Result
 Thus the development of a Spring Boot application to store and retrieve data from a Movies database is completed successfully.
